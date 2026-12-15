@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國語期末互動複習｜第10課〈男生說，女生說〉</title>
+  <style>
+    :root {
+      --bg-cream: #faf7f0;
+      --card-white: #ffffff;
+      --note-yellow: #f9ecc3;
+      --note-border: #e6d396;
+      --mint-highlight: #d4edd9;
+      --mint-dark: #2e7d47;
+      --accent-orange: #e67e22;
+      --accent-blue: #3b6e9c;
+      --text-main: #2d2a26;
+      --text-muted: #6b645c;
+      --wrong-bg: #fde8e8;
+      --wrong-dark: #c0392b;
+      --shadow: 0 4px 14px rgba(45, 42, 38, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding-bottom: 64px;
+    }
+
+    header {
+      background: #fffdf9;
+      border-bottom: 2px solid #ece5d5;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      background: var(--note-yellow);
+      border: 1.5px solid var(--note-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #6e5819;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: #f0ebe0;
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card-white);
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sticky-card {
+      background: var(--note-yellow);
+      border: 1.5px solid var(--note-border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .white-card {
+      background: var(--card-white);
+      border: 1.5px solid #ebe3d3;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.22rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #2b2620;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin: 14px 0 8px;
+      color: #4a3f30;
+    }
+
+    .highlight {
+      background: var(--mint-highlight);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .summary-box {
+      background: #fffdf6;
+      border: 1.5px solid #e7dcb9;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .structure-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .step-box {
+      background: #faf7f0;
+      border: 1.5px solid #e5dcc9;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-img {
+      width: 100%;
+      height: 132px;
+      object-fit: cover;
+      display: block;
+      background: #efe9dc;
+    }
+
+    .step-body {
+      padding: 12px 14px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--mint-highlight);
+      color: var(--mint-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .note-list {
+      list-style: none;
+    }
+
+    .note-list li {
+      margin-bottom: 10px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .note-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-orange);
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #e6decb;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    th {
+      background: #f4eee1;
+      font-weight: 700;
+    }
+
+    .radical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .radical-item {
+      background: #fffdf8;
+      border: 1.5px solid #e5dcc9;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .radical-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .radical-char {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .radical-tag {
+      background: var(--mint-highlight);
+      color: var(--mint-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .idiom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .idiom-box {
+      background: #fcfaf4;
+      border: 1.5px solid #e6decb;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .idiom-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+
+    .sentence-card {
+      background: #fffdf9;
+      border: 1.5px solid #e6decb;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .sentence-card.imitation-card {
+      background: #fffdf4;
+      border-color: #e6d396;
+    }
+
+    .sentence-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sentence-word {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .sentence-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: #f4efe4;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .imitation-model {
+      font-size: 0.92rem;
+      background: #f7f3ea;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      color: #4a3f30;
+    }
+
+    .sentence-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d8ceb9;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .sentence-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .sentence-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sentence-feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f4f8f4;
+      border-left: 4px solid var(--mint-dark);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .sentence-feedback.show {
+      display: block;
+    }
+
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .flashcard {
+      background: #fffdf8;
+      border: 2px dashed #d8ccb4;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      user-select: none;
+    }
+
+    .flashcard:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-orange);
+    }
+
+    .flashcard.revealed {
+      background: var(--mint-highlight);
+      border-style: solid;
+      border-color: var(--mint-dark);
+    }
+
+    .fc-word {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .fc-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .flashcard.revealed .fc-hint {
+      color: #184a28;
+      font-weight: 700;
+    }
+
+    .formula-box {
+      background: #f7f3ea;
+      border-left: 4px solid var(--accent-orange);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-weight: 700;
+    }
+
+    .quick-q-item {
+      border: 1.5px solid #ebe3d3;
+      background: #fffdf9;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quick-q-title {
+      font-weight: 800;
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    .quick-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-btn {
+      border: 1.5px solid #dcd2be;
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      color: var(--text-main);
+    }
+
+    .quick-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: #f3f7fb;
+    }
+
+    .quick-btn.correct {
+      background: var(--mint-highlight);
+      border-color: var(--mint-dark);
+      color: #184a28;
+    }
+
+    .quick-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-dark);
+      color: #7a1c15;
+    }
+
+    .quick-ans-tip {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f4f1e8;
+      display: none;
+    }
+
+    .quick-ans-tip.show {
+      display: block;
+    }
+
+    .quiz-dashboard {
+      background: var(--card-white);
+      border: 1.5px solid #e6decb;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stats-group {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      color: var(--mint-dark);
+      margin-left: 4px;
+    }
+
+    .quiz-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      border: 1.5px solid #d5cab5;
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      color: var(--text-main);
+    }
+
+    .action-btn:hover {
+      background: #f4efe4;
+    }
+
+    .action-btn.primary {
+      background: var(--mint-dark);
+      color: #fff;
+      border-color: var(--mint-dark);
+    }
+
+    .action-btn.primary:hover {
+      background: #236337;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #ece5d5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--mint-dark);
+      transition: width 0.3s ease;
+    }
+
+    .q-card {
+      background: var(--card-white);
+      border: 1.5px solid #ebe3d3;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      background: var(--note-yellow);
+      border: 1px solid var(--note-border);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .q-tag {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #f3efe6;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #e2d9c8;
+      background: #fffdf9;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-main);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: #f4f8fc;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #eee7d7;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: var(--mint-highlight);
+      border-color: var(--mint-dark);
+      color: #164726;
+      font-weight: 700;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--mint-dark);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-dark);
+      color: #7a1c15;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--wrong-dark);
+      color: #fff;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #f7f4ec;
+      border-left: 4px solid var(--mint-dark);
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span>📖 國語期末互動探究板</span>
+        <span class="brand-badge">第10課〈男生說，女生說〉</span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchMainTab('review', this)">一、課文重點複習</button>
+        <button class="tab-btn" onclick="switchMainTab('quiz', this)">二、第10課考古題（25題）</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 第一部分：第10課文複習 ==================== -->
+    <section id="panel-review" class="section-panel active">
+
+      <!-- 1. 課文大意與起承轉合圖文結構脈絡 -->
+      <div class="white-card">
+        <h2>🧭 課文大意與「起・承・轉・合」圖解</h2>
+        <div class="summary-box">
+          <strong>📝 課文大意：</strong>本課由作家<span class="highlight">林良</span>創作，透過男生與女生在生活與想法上的不同聲音與互動，引導我們理解<span class="highlight">性別間合宜表達、傾聽與尊重</span>，在差異中學習溝通與合作。
+        </div>
+        <div class="structure-steps">
+          <div class="step-box">
+            <img class="step-img" src="https://en.pimg.jp/098/592/928/1/98592928.jpg" alt="一人說話與他人傾聽的溝通插畫" />
+            <div class="step-body">
+              <div class="step-badge">起・提出話題</div>
+              <p>呈現男生與女生對日常事物或想法的看法，開啟「聽聽彼此怎麼說」的起點。</p>
+            </div>
+          </div>
+          <div class="step-box">
+            <img class="step-img" src="https://en.pimg.jp/095/380/607/1/95380607.jpg" alt="小朋友分組討論與分享想法插畫" />
+            <div class="step-body">
+              <div class="step-badge">承・意見對照</div>
+              <p>對照不同視角與情緒反應，分辨事實與意見，避免只憑刻板印象評斷他人。</p>
+            </div>
+          </div>
+          <div class="step-box">
+            <img class="step-img" src="https://blog.mch.org.tw/wp-content/uploads/2026/11/261127003.jpg" alt="雙手捧著善意象徵傾聽與理解" />
+            <div class="step-body">
+              <div class="step-badge">轉・傾聽理解</div>
+              <p>放下鬧彆扭或唱反調的情緒，學會用心傾聽、理性溝通與互相體諒。</p>
+            </div>
+          </div>
+          <div class="step-box">
+            <img class="step-img" src="https://en.pimg.jp/085/157/260/1/85157260.jpg" alt="學生圍圈擊掌分享歡樂象徵融洽共處" />
+            <div class="step-body">
+              <div class="step-badge">合・融洽共處</div>
+              <p>以光明磊落、尊重包容的態度互動，讓班級與人際關係更加和諧。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 速記手冊 + 段落結構表 -->
+      <div class="grid-2">
+        <div class="sticky-card">
+          <h2>📌 第 10 課 期末考速記手冊</h2>
+          <ul class="note-list">
+            <li><strong>作者與主題：</strong>作者是<span class="highlight">林良</span>，探討男生與女生的想法差異、溝通與人際互動。</li>
+            <li><strong>閱讀重點：</strong>分辨<span class="highlight">事實與意見</span>，判斷聆聽內容是否合理。</li>
+            <li><strong>詞語感情色彩：</strong>認識<span class="highlight">褒義詞</span>（稱讚、正面）與<span class="highlight">貶義詞</span>（批評、負面）。</li>
+            <li><strong>核心態度：</strong>尊重彼此差異、合宜表達想法，不鬧彆扭、不惡意唱反調。</li>
+          </ul>
+        </div>
+
+        <div class="white-card" style="margin-bottom:0;">
+          <h2>🗺️ 四段脈絡與溝通啟示</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>段落</th>
+                <th>核心焦點</th>
+                <th>溝通啟示</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>起</strong></td>
+                <td>男生說、女生說的起點</td>
+                <td>願意開口分享自己的想法</td>
+              </tr>
+              <tr>
+                <td><strong>承</strong></td>
+                <td>不同觀點與情緒互動</td>
+                <td>分辨事實與意見，不亂貼標籤</td>
+              </tr>
+              <tr>
+                <td><strong>轉</strong></td>
+                <td>調整態度與傾聽回應</td>
+                <td>減少鬧彆扭，多一分理解</td>
+              </tr>
+              <tr>
+                <td><strong>合</strong></td>
+                <td>互相尊重、光明磊落</td>
+                <td>營造友善合宜的相處氛圍</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. 重點詞語與褒貶辨析 -->
+      <div class="white-card">
+        <h2>🧩 本課重點詞語與褒貶辨析</h2>
+        <p style="color:var(--text-muted); font-size:0.93rem;">考試常考語詞意思、感情色彩（褒義／貶義）與字形辨識：</p>
+        <div class="radical-grid">
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">光明磊落</span>
+              <span class="radical-tag">褒義詞</span>
+            </div>
+            <div style="font-size:0.9rem;">心地坦蕩、行為正大光明，沒有私心或隱瞞。</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">規勸</span>
+              <span class="radical-tag">中性／正面</span>
+            </div>
+            <div style="font-size:0.9rem;">用誠懇的態度勸告他人改正缺點或做對的事。</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">鬧彆扭</span>
+              <span class="radical-tag">貶義／口語</span>
+            </div>
+            <div style="font-size:0.9rem;">因為不高興或固執而發脾氣、不配合。</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">唱反調</span>
+              <span class="radical-tag">貶義／口語</span>
+            </div>
+            <div style="font-size:0.9rem;">故意說相反的話或作對，不利於溝通合作。</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">音訊</span>
+              <span class="radical-tag">名詞</span>
+            </div>
+            <div style="font-size:0.9rem;">消息、音信；留意「訊」是言字部。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 易錯詞語與褒貶翻卡 -->
+      <div class="white-card">
+        <h2>🔤 易錯詞語・褒貶翻卡考驗（點擊卡片看答案）</h2>
+        <div class="flashcard-grid">
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">「光明磊落」</div>
+            <div class="fc-hint">點擊看褒貶與意思</div>
+            <div class="fc-hint" style="display:none">褒義詞<br>胸懷坦蕩、正大光明</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">「眾說紛紜」</div>
+            <div class="fc-hint">點擊看注音與意思</div>
+            <div class="fc-hint" style="display:none">ㄓㄨㄥˋ ㄕㄨㄛ ㄈㄣ ㄩㄣˊ<br>大家說法不一、意見多</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">「和睦相處」</div>
+            <div class="fc-hint">點擊看注音與意思</div>
+            <div class="fc-hint" style="display:none">ㄏㄜˊ ㄇㄨˋ ㄒㄧㄤ ㄔㄨˇ<br>彼此融洽友善、不爭吵</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">「唱反調」</div>
+            <div class="fc-hint">點擊看褒貶與意思</div>
+            <div class="fc-hint" style="display:none">貶義詞<br>故意說相反的話或作對</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">「鬧彆扭」</div>
+            <div class="fc-hint">點擊看注音與意思</div>
+            <div class="fc-hint" style="display:none">ㄋㄠˋ ㄅㄧㄝˋ ㄋㄧㄡˇ<br>因固執或生氣而不配合</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 精選成語與互動造句（含句型仿寫） -->
+      <div class="white-card">
+        <h2>📚 精選成語與互動造句練習</h2>
+        <div class="idiom-grid">
+          <div class="idiom-box">
+            <div class="idiom-title">光明磊落</div>
+            <p style="font-size:0.94rem;"><strong>意思：</strong>形容為人坦蕩正派，沒有不可告人的事。</p>
+            <p style="font-size:0.94rem; margin-top:4px;"><strong>例句：</strong>他做事一向<span class="highlight">光明磊落</span>，從來不會在背後說人壞話。</p>
+          </div>
+          <div class="idiom-box">
+            <div class="idiom-title">眾說紛紜</div>
+            <p style="font-size:0.94rem;"><strong>意思：</strong>形容大家各有各的看法，說法很多、不統一。</p>
+            <p style="font-size:0.94rem; margin-top:4px;"><strong>例句：</strong>對於校外教學要去哪裡，班上同學<span class="highlight">眾說紛紜</span>，討論得很熱烈。</p>
+          </div>
+          <div class="idiom-box">
+            <div class="idiom-title">和睦相處</div>
+            <p style="font-size:0.94rem;"><strong>意思：</strong>彼此感情融洽、互相尊重，相處得很愉快。</p>
+            <p style="font-size:0.94rem; margin-top:4px;"><strong>例句：</strong>男生和女生學會傾聽與體諒，就能在班上<span class="highlight">和睦相處</span>。</p>
+          </div>
+          <div class="idiom-box">
+            <div class="idiom-title">各抒己見</div>
+            <p style="font-size:0.94rem;"><strong>意思：</strong>每個人都充分說出自己的意見與看法。</p>
+            <p style="font-size:0.94rem; margin-top:4px;"><strong>例句：</strong>小組討論時，大家都<span class="highlight">各抒己見</span>，一起想出好點子。</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">✏️ 互動造句練習區（成語造句＋連貫句仿寫）</h3>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:12px;">先在輸入框寫出自己的句子，再按「檢視範例與提醒」與孩子一起討論！</p>
+        <div id="sentence-practice-box"></div>
+      </div>
+
+      <!-- 6. 句型與溝通重點拆解 -->
+      <div class="white-card">
+        <h2>✍️ 句型與溝通重點拆解</h2>
+        <ul class="note-list">
+          <li><strong>連貫句運用：</strong>前後句順著時間先後、事情發展或思路脈絡連接，讓語意更順暢。例如：先聆聽對方的想法，<span class="highlight">接著</span>說出自己的理由，最後一起找到解決方法。</li>
+          <li><strong>事實與意見分辨：</strong>「事實」是可以客觀驗證的；「意見」是個人的想法、感受或看法，不同人可能會有不同意見。</li>
+        </ul>
+        <div class="formula-box">
+          溝通小秘訣：先聽清楚 → 理性表達 → 尊重差異<br>
+          👉 少一點「唱反調」與「鬧彆扭」，多一點「傾聽」與「和睦相處」
+        </div>
+      </div>
+
+      <!-- 7. 課文複習快問快答 -->
+      <div class="white-card">
+        <h2>⚡ 課文重點快問快答（6 題）</h2>
+        <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:12px;">複習完上方筆記後，點選選項立即測試自己記熟了沒！</p>
+        <div id="quick-quiz-box"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 第二部分：第10課考古題25題 ==================== -->
+    <section id="panel-quiz" class="section-panel">
+      <div class="quiz-dashboard">
+        <div class="stats-group">
+          <div class="stat-item">已作答：<span class="stat-num" id="stat-answered">0</span> / 25</div>
+          <div class="stat-item">答對題數：<span class="stat-num" id="stat-correct">0</span></div>
+          <div class="stat-item">目前得分：<span class="stat-num" id="stat-score">0</span> 分</div>
+        </div>
+        <div class="quiz-controls">
+          <button class="action-btn" id="btn-filter-wrong" onclick="toggleWrongOnly()">🔍 只看答錯題目</button>
+          <button class="action-btn primary" onclick="resetQuiz()">🔄 全部重新作答</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <div id="quiz-container"></div>
+    </section>
+  </main>
+
+  <script>
+    function toggleFlashcard(card) {
+      card.classList.toggle('revealed');
+      const hints = card.querySelectorAll('.fc-hint');
+      const isRev = card.classList.contains('revealed');
+      hints[0].style.display = isRev ? 'none' : 'block';
+      hints[1].style.display = isRev ? 'block' : 'none';
+    }
+
+    function switchMainTab(tabName, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + tabName).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const sentenceTasks = [
+      {
+        type: "word",
+        word: "光明磊落",
+        hint: "成語造句｜描寫胸懷坦蕩、行為正大光明",
+        model: "",
+        placeholder: "例如：他做事一向光明磊落，從來不會欺騙別人。",
+        sample: "他做事一向光明磊落，從來不會在背後說人壞話。",
+        checkTip: "檢核重點：是否用來形容正直坦蕩的人或行為？"
+      },
+      {
+        type: "word",
+        word: "眾說紛紜",
+        hint: "成語造句｜描寫大家說法不一、意見很多",
+        model: "",
+        placeholder: "例如：班遊地點還沒決定，大家眾說紛紜，各有想法。",
+        sample: "對於校外教學要去哪裡，班上同學眾說紛紜，討論得很熱烈。",
+        checkTip: "檢核重點：是否呈現「大家意見很多、說法不一致」？"
+      },
+      {
+        type: "word",
+        word: "和睦相處",
+        hint: "成語造句｜寫出彼此融洽友善、互相尊重",
+        model: "",
+        placeholder: "例如：全班同學互相幫忙，大家和睦相處。",
+        sample: "男生和女生學會傾聽與體諒，就能在班上和睦相處。",
+        checkTip: "檢核重點：是否表達「融洽友善、不爭吵」的相處狀態？"
+      },
+      {
+        type: "word",
+        word: "各抒己見",
+        hint: "成語造句｜寫出每個人都說出自己的想法",
+        model: "",
+        placeholder: "例如：分組討論時，大家各抒己見，一起解決問題。",
+        sample: "小組討論時，大家都各抒己見，一起想出好點子。",
+        checkTip: "檢核重點：是否呈現「每個人都發表自己的看法」？"
+      },
+      {
+        type: "imitation-sequence",
+        word: "連貫句仿寫",
+        hint: "句型仿寫｜順著動作或思路脈絡寫出連貫的句子",
+        model: "<strong>仿寫方向：</strong>先傾聽對方的想法，接著說出自己的理由，最後一起討論出好方法。",
+        placeholder: "例如：大家先安靜聽完別人的意見，接著提出自己的想法，最後達成共識。",
+        sample: "大家先安靜聽完別人的意見，接著提出自己的想法，最後一起選出最好的方案。",
+        checkTip: "檢核重點：前後動作或想法是不是自然連貫、有條理？"
+      }
+    ];
+
+    function renderSentencePractice() {
+      const box = document.getElementById('sentence-practice-box');
+      box.innerHTML = '';
+
+      sentenceTasks.forEach((task, idx) => {
+        const card = document.createElement('div');
+        const isSpecial = task.type !== 'word';
+        card.className = isSpecial ? 'sentence-card imitation-card' : 'sentence-card';
+
+        const titleText = task.type === 'word'
+          ? `造句成語：「${task.word}」`
+          : `✨ ${task.word}`;
+
+        card.innerHTML = `
+          <div class="sentence-head">
+            <span class="sentence-word">${titleText}</span>
+            <span class="sentence-hint">${task.hint}</span>
+          </div>
+          ${task.model ? `<div class="imitation-model">${task.model}</div>` : ''}
+          <input type="text" class="sentence-input" id="s-input-${idx}" placeholder="${task.placeholder}" />
+          <div class="sentence-actions">
+            <button class="action-btn primary" onclick="checkSentence(${idx})">✨ 檢視範例與提醒</button>
+            <button class="action-btn" onclick="clearSentence(${idx})">清除重寫</button>
+          </div>
+          <div class="sentence-feedback" id="s-fb-${idx}"></div>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function checkSentence(idx) {
+      const task = sentenceTasks[idx];
+      const inputEl = document.getElementById(`s-input-${idx}`);
+      const fbEl = document.getElementById(`s-fb-${idx}`);
+      const userText = inputEl.value.trim();
+
+      let statusLine = "";
+      if (!userText) {
+        statusLine = "📝 還沒有輸入內容喔！可以先試著寫寫看，再參考下方範例：";
+      } else if (task.type === 'word') {
+        const hasWord = userText.includes(task.word);
+        statusLine = hasWord
+          ? `✅ 很棒！句子中有用到「<strong>${task.word}</strong>」，來看看參考範例與檢核提醒：`
+          : `💡 提醒：你的句子裡還沒出現「<strong>${task.word}</strong>」這個成語喔！可以試著加進去：`;
+      } else {
+        statusLine = "✅ 寫得很棒！來對照下方連貫句範例與檢核重點：";
+      }
+
+      fbEl.innerHTML = `
+        <div style="margin-bottom:6px;">${statusLine}</div>
+        <div style="margin-bottom:6px;"><strong>參考範例：</strong>${task.sample}</div>
+        <div style="color:var(--text-muted);">${task.checkTip}</div>
+      `;
+      fbEl.classList.add('show');
+    }
+
+    function clearSentence(idx) {
+      document.getElementById(`s-input-${idx}`).value = '';
+      const fbEl = document.getElementById(`s-fb-${idx}`);
+      fbEl.classList.remove('show');
+      fbEl.innerHTML = '';
+    }
+
+    const quickQuestions = [
+      {
+        q: "1. 〈男生說，女生說〉的作者是哪一位作家？",
+        opts: ["林良", "王宗仁", "琦君"],
+        ans: 0,
+        tip: "本課作者是林良。"
+      },
+      {
+        q: "2. 下列哪一個成語最適合形容「大家說法很多、意見不一」？",
+        opts: ["眾說紛紜", "和睦相處", "光明磊落"],
+        ans: 0,
+        tip: "「眾說紛紜」指大家說法不一、意見很多。"
+      },
+      {
+        q: "3. 「唱反調」的意思最接近下列哪一項？",
+        opts: ["故意說相反的話或作對", "跟著大家一起唱歌", "虛心接受別人的建議"],
+        ans: 0,
+        tip: "「唱反調」指刻意提出相反意見或作對。"
+      },
+      {
+        q: "4. 在聆聽他人說話時，我們應該學習分辨什麼？",
+        opts: ["事實與意見", "注音與部首", "價格與重量"],
+        ans: 0,
+        tip: "分辨事實與意見，有助於理性判斷聆聽內容的合理性。"
+      },
+      {
+        q: "5. 「和睦相處」的意思是指？",
+        opts: ["彼此融洽友善、不爭吵對立", "各做各的、互不理睬", "每天都在爭辯輸贏"],
+        ans: 0,
+        tip: "「和睦相處」指感情融洽、互相尊重與體諒。"
+      },
+      {
+        q: "6. 面對男生與女生的不同想法，最好的相處態度是？",
+        opts: ["互相尊重、傾聽與合宜溝通", "堅持只有自己對，不聽別人說", "一不高興就鬧彆扭"],
+        ans: 0,
+        tip: "尊重差異、傾聽與合宜表達，能讓彼此溝通更順暢。"
+      }
+    ];
+
+    function renderQuickQuiz() {
+      const box = document.getElementById('quick-quiz-box');
+      box.innerHTML = '';
+      quickQuestions.forEach((item) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'quick-q-item';
+
+        const title = document.createElement('div');
+        title.className = 'quick-q-title';
+        title.textContent = item.q;
+        wrap.appendChild(title);
+
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'quick-opts';
+
+        const tipDiv = document.createElement('div');
+        tipDiv.className = 'quick-ans-tip';
+        tipDiv.textContent = `💡 解析：${item.tip}`;
+
+        item.opts.forEach((optText, optIndex) => {
+          const btn = document.createElement('button');
+          btn.className = 'quick-btn';
+          btn.textContent = optText;
+          btn.onclick = () => {
+            optsDiv.querySelectorAll('.quick-btn').forEach((b, idx) => {
+              b.disabled = true;
+              if (idx === item.ans) b.classList.add('correct');
+              else if (idx === optIndex) b.classList.add('wrong');
+            });
+            tipDiv.classList.add('show');
+          };
+          optsDiv.appendChild(btn);
+        });
+
+        wrap.appendChild(optsDiv);
+        wrap.appendChild(tipDiv);
+        box.appendChild(wrap);
+      });
+    }
+
+    const questions = [
+      {
+        tag: "作者與主題",
+        q: "第 10 課〈男生說，女生說〉的作者是誰？主要探討什麼主題？",
+        options: [
+          "作者是林良；探討男生與女生的想法差異、表達與人際溝通",
+          "作者是王宗仁；介紹各國特色美食",
+          "作者是林海音；描寫童年舊事與懷念",
+          "作者是楊喚；描寫大自然昆蟲生態"
+        ],
+        ans: 0,
+        exp: "〈男生說，女生說〉由林良創作，引導學生理解性別間的想法差異、合宜表達與人際互動。"
+      },
+      {
+        tag: "成語應用",
+        q: "「大家對這件事的看法□□□□，一時之間很難達成共識。」空格中最適合填入哪一個成語？",
+        options: [
+          "眾說紛紜",
+          "和睦相處",
+          "光明磊落",
+          "一帆風順"
+        ],
+        ans: 0,
+        exp: "「眾說紛紜」形容大家各有各的說法、意見很多，符合句意。"
+      },
+      {
+        tag: "成語應用",
+        q: "「只要彼此多一份傾聽與體諒，男生和女生就能在班上□□□□。」空格中最適合填入哪一個成語？",
+        options: [
+          "唱反調",
+          "和睦相處",
+          "鬧彆扭",
+          "眾說紛紜"
+        ],
+        ans: 1,
+        exp: "「和睦相處」指彼此關係融洽、友善不對立，最適合填入空格。"
+      },
+      {
+        tag: "成語應用",
+        q: "「班會討論時，大家□□□□，把自己的想法清楚說出來。」空格中最適合填入哪一個成語？",
+        options: [
+          "各抒己見",
+          "鬧彆扭",
+          "唱反調",
+          "置若罔聞"
+        ],
+        ans: 0,
+        exp: "「各抒己見」指每個人都充分發表自己的意見與看法。"
+      },
+      {
+        tag: "詞語感情色彩",
+        q: "下列哪一個詞語屬於「褒義詞」？",
+        options: [
+          "唱反調",
+          "鬧彆扭",
+          "光明磊落",
+          "吹毛求疵"
+        ],
+        ans: 2,
+        exp: "「光明磊落」指心地坦蕩、行為正大光明，是褒義詞；「唱反調」、「鬧彆扭」偏向貶義。"
+      },
+      {
+        tag: "詞語感情色彩",
+        q: "下列哪一組詞語，兩者都帶有「貶義（負面評價）」色彩？",
+        options: [
+          "光明磊落、和睦相處",
+          "唱反調、鬧彆扭",
+          "各抒己見、眾說紛紜",
+          "合作、體諒"
+        ],
+        ans: 1,
+        exp: "「唱反調」指故意作對，「鬧彆扭」指因固執或生氣而不配合，兩者皆屬負面／貶義詞語。"
+      },
+      {
+        tag: "詞義理解",
+        q: "「規勸」的意思最接近下列哪一項？",
+        options: [
+          "用誠懇的態度勸導他人改正缺點或做對的事",
+          "大聲斥責並嘲笑別人",
+          "把事情隱瞞起來不說",
+          "故意和別人唱反調"
+        ],
+        ans: 0,
+        exp: "「規勸」是指以道理與善意勸告他人改正或向善。"
+      },
+      {
+        tag: "詞義理解",
+        q: "「光明磊落」用來形容一個人時，是指這個人具有什麼特質？",
+        options: [
+          "心胸坦蕩、行為正派，不搞小動作",
+          "喜歡在黑暗中行動",
+          "說話總是模稜兩可",
+          "容易跟別人鬧彆扭"
+        ],
+        ans: 0,
+        exp: "「光明磊落」形容胸懷坦蕩、正大光明，沒有不可告人的念頭。"
+      },
+      {
+        tag: "字形與部首",
+        q: "「音訊」的「訊」字，與下列哪一個字的部首相同？",
+        options: [
+          "「說」",
+          "「心」",
+          "「水」",
+          "「走」"
+        ],
+        ans: 0,
+        exp: "「訊」是言部，與「說」同為言部。"
+      },
+      {
+        tag: "錯別字偵錯",
+        q: "下列哪一個句子「沒有」錯別字？",
+        options: [
+          "他做事光明磊落，深受大家信任。",
+          "弟弟因為買不到玩具，在地上鬧別扭。",
+          "討論事情時不要故意常反調。",
+          "大家對這個問題眾說紛云。"
+        ],
+        ans: 0,
+        exp: "A 完全正確；B 應為「鬧彆扭」；C 應為「唱反調」；D 應為「眾說紛紜」。"
+      },
+      {
+        tag: "閱讀理解",
+        q: "在聆聽他人說話時，我們應該具備哪一種能力，才不會盲目聽信？",
+        options: [
+          "分辨事實與意見，並判斷內容是否合理",
+          "只要是自己喜歡聽的就全盤接受",
+          "打斷別人的話，搶著說完",
+          "先假設對方一定是在唱反調"
+        ],
+        ans: 0,
+        exp: "聆聽時分辨「事實」與「意見」並判斷合理性，有助於做出客觀思考。"
+      },
+      {
+        tag: "事實與意見分辨",
+        q: "下列哪一句話比較偏向「意見（個人看法）」而不是客觀「事實」？",
+        options: [
+          "今天是星期二。",
+          "這篇文章共有四個自然段。",
+          "我覺得這場班級討論非常有意義、氣氛很好。",
+          "教室裡有二十張桌子。"
+        ],
+        ans: 2,
+        exp: "「我覺得……非常有意義、氣氛很好」是個人的主觀感受與意見，前三項則是可客觀查證的事實。"
+      },
+      {
+        tag: "句型運用",
+        q: "關於「連貫句」的使用時機，下列哪一項說明最正確？",
+        options: [
+          "當要把相關的事件或想法順著脈絡連接起來，使語意更流暢時使用",
+          "只要句子很短就一定要用連貫句",
+          "只能用在寫信的開頭",
+          "連貫句就是把不相關的句子隨意拼在一起"
+        ],
+        ans: 0,
+        exp: "連貫句能將前後相關的動作、事件或想法順暢串聯，讓表達更有條理。"
+      },
+      {
+        tag: "連貫句判斷",
+        q: "下列哪一個句子最能展現「連貫句」的順暢脈絡？",
+        options: [
+          "大家先傾聽彼此的想法，接著提出建議，最後一起決定方案。",
+          "昨天吃了牛肉麵，天空是藍色的，明天要考試。",
+          "因為下雨了，所以蘋果是紅色的。",
+          "雖然他很努力，但是太陽公公笑了。"
+        ],
+        ans: 0,
+        exp: "A 句按照「傾聽 → 提建議 → 決定方案」的順序連接，語意連貫自然。"
+      },
+      {
+        tag: "人際溝通",
+        q: "當男生與女生對某件事有不同看法時，最合宜的作法是什麼？",
+        options: [
+          "尊重彼此的不同視角，理性溝通、尋找共識",
+          "認定男生或女生一定比較聰明",
+          "生氣不理對方，甚至鬧彆扭",
+          "刻意唱反調讓討論無法進行"
+        ],
+        ans: 0,
+        exp: "性別間的溝通重在互相尊重、傾聽與合宜表達，不因刻板印象或情緒對立。"
+      },
+      {
+        tag: "成語與詞語應用",
+        q: "「小宇每次組隊做報告，只要不是自己想的點子就故意□□□□，讓大家很困擾。」空格中最適合填入哪一個詞語？",
+        options: [
+          "規勸",
+          "唱反調",
+          "光明磊落",
+          "專心致志"
+        ],
+        ans: 1,
+        exp: "「唱反調」指故意說相反的話或作對，符合句中情境。"
+      },
+      {
+        tag: "詞語應用",
+        q: "「看到同學忘記帶雨具卻想冒雨回家，老師立刻上前□□□□，請他在走廊等雨小一點。」空格中最適合填入哪一個詞語？",
+        options: [
+          "規勸",
+          "鬧彆扭",
+          "唱反調",
+          "音訊"
+        ],
+        ans: 0,
+        exp: "「規勸」指以善意與道理勸導他人，最適合填入空格。"
+      },
+      {
+        tag: "字音辨析",
+        q: "「鬧彆扭」的「彆」字，注音是什麼？",
+        options: [
+          "ㄅㄧㄝˋ",
+          "ㄅㄧㄝˊ",
+          "ㄆㄧㄝˋ",
+          "ㄅㄟˋ"
+        ],
+        ans: 0,
+        exp: "「彆」讀作 ㄅㄧㄝˋ，「鬧彆扭」讀作 ㄋㄠˋ ㄅㄧㄝˋ ㄋㄧㄡˇ。"
+      },
+      {
+        tag: "刻板印象反思",
+        q: "下列哪一種想法屬於「性別刻板印象」，需要我們去檢視與調整？",
+        options: [
+          "每個人都可以依自己的興趣與能力選擇活動",
+          "女生只能喜歡安靜的活動，男生一定要愛運動",
+          "男生和女生都可以擔任班級幹部",
+          "傾聽別人的想法有助於理解彼此"
+        ],
+        ans: 1,
+        exp: "將特定興趣或性格硬性歸類給男生或女生，就是刻板印象；每個人都是獨特的個體。"
+      },
+      {
+        tag: "段落啟示",
+        q: "閱讀〈男生說，女生說〉時，透過對照不同視角的說法，能幫助我們獲得什麼能力？",
+        options: [
+          "更全面地理解事情，學會換位思考與尊重他人",
+          "學會只聽自己想聽的話",
+          "習慣用情緒解決所有問題",
+          "避免與不同想法的人交談"
+        ],
+        ans: 0,
+        exp: "理解不同視角有助於換位思考，培養尊重與合宜的人際互動能力。"
+      },
+      {
+        tag: "詞義辨析",
+        q: "「音訊」在句子「出國旅遊期間，別忘了向家人報個音訊」中的意思是什麼？",
+        options: [
+          "消息、音信",
+          "音樂旋律",
+          "音量大小",
+          "錄音設備"
+        ],
+        ans: 0,
+        exp: "「音訊」指消息、音信，常與「報平安」或「聯絡」搭配。"
+      },
+      {
+        tag: "溝通態度",
+        q: "如果好朋友因為誤會而對你「鬧彆扭」，下列哪一個做法比較成熟？",
+        options: [
+          "心平氣和地詢問原因，把話說清楚並互相體諒",
+          "比對方更生氣，再也不理他",
+          "到處跟別人說他的壞話",
+          "故意唱反調氣他"
+        ],
+        ans: 0,
+        exp: "理性溝通、釐清誤會與互相體諒，才能化解鬧彆扭並維繫友誼。"
+      },
+      {
+        tag: "閱讀理解",
+        q: "當班上舉辦活動時，男生與女生提出不同點子，為什麼是一件好事？",
+        options: [
+          "不同的想法能激盪出更多元的創意，讓活動更豐富",
+          "這樣就可以不用做任何決定",
+          "可以讓大家吵架分出勝負",
+          "表示大家都不專心"
+        ],
+        ans: 0,
+        exp: "多元觀點交流能帶來不同角度的思考，讓討論與合作更有創意。"
+      },
+      {
+        tag: "情境應用",
+        q: "在小組討論時，如果有人提出不合理的做法，我們應該怎麼回應？",
+        options: [
+          "用溫和、有禮貌的語氣提出理由與規勸，不人身攻擊",
+          "直接嘲笑對方很笨",
+          "甩門離開不參與討論",
+          "故意唱反調破壞氣氛"
+        ],
+        ans: 0,
+        exp: "以理服人、溫和規勸與尊重他人，才是合宜的溝通方式。"
+      },
+      {
+        tag: "綜合總結",
+        q: "讀完第 10 課〈男生說，女生說〉後，我們在日常相處中最應該記住哪一句話？",
+        options: [
+          "多傾聽、少唱反調，用尊重與理解讓彼此溝通更順暢",
+          "只要自己高興就好，別人的想法都不重要",
+          "遇到不同意見就先鬧彆扭",
+          "男生和女生永遠不能合作"
+        ],
+        ans: 0,
+        exp: "傾聽、尊重差異與合宜表達，能讓男生與女生的互動更和諧融洽。"
+      }
+    ];
+
+    let userAnswers = new Array(questions.length).fill(null);
+    let showWrongOnly = false;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      questions.forEach((item, idx) => {
+        const chosen = userAnswers[idx];
+        const isWrong = chosen !== null && chosen !== item.ans;
+
+        if (showWrongOnly && !isWrong) return;
+
+        const card = document.createElement('div');
+        card.className = 'q-card';
+
+        let optionsHtml = '';
+        item.options.forEach((optText, optIdx) => {
+          let btnClass = 'opt-btn';
+          let disabled = '';
+          if (chosen !== null) {
+            disabled = 'disabled';
+            if (optIdx === item.ans) btnClass += ' correct';
+            else if (optIdx === chosen) btnClass += ' wrong';
+          }
+          optionsHtml += `
+            <button class="${btnClass}" ${disabled} onclick="selectOption(${idx}, ${optIdx})">
+              <span class="opt-letter">${letters[optIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-num">第 ${idx + 1} 題</span>
+            <span class="q-tag">${item.tag}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options-list">${optionsHtml}</div>
+          <div class="explanation ${chosen !== null ? 'show' : ''}">
+            <strong>${chosen === item.ans ? '✅ 答對了！' : '💡 觀念解析：'}</strong>${item.exp}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (container.innerHTML === '' && showWrongOnly) {
+        container.innerHTML = `<div class="white-card" style="text-align:center;">🎉 目前沒有答錯的題目喔！繼續保持！</div>`;
+      }
+
+      updateStats();
+    }
+
+    function selectOption(qIdx, optIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function updateStats() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.filter((a, idx) => a === questions[idx].ans).length;
+      const score = correct * 4;
+
+      document.getElementById('stat-answered').textContent = answered;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-score').textContent = score;
+      document.getElementById('progress-bar').style.width = `${(answered / questions.length) * 100}%`;
+    }
+
+    function toggleWrongOnly() {
+      showWrongOnly = !showWrongOnly;
+      const btn = document.getElementById('btn-filter-wrong');
+      btn.textContent = showWrongOnly ? '📋 顯示全部 25 題' : '🔍 只看答錯題目';
+      btn.style.background = showWrongOnly ? '#f9ecc3' : '#fff';
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(questions.length).fill(null);
+      showWrongOnly = false;
+      const btn = document.getElementById('btn-filter-wrong');
+      btn.textContent = '🔍 只看答錯題目';
+      btn.style.background = '#fff';
+      renderQuiz();
+    }
+
+    renderSentencePractice();
+    renderQuickQuiz();
+    renderQuiz();
+  </script>
+</body>
+</html>
